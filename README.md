@@ -45,6 +45,18 @@ Write instructions for your clients inside WordPress and show them on the screen
 
 Upload the zip under Plugins > Add New > Upload Plugin. Tested with WordPress 7.2 and PHP 8.3; older versions (WordPress 6.4, PHP 7.4 and up) should work but are untested, and so is multisite. Pictures are not copied on import; they keep loading from the first site. No tracking. Licence: GPL-2.0-or-later.
 
+## More free previews
+
+All made with AI (Claude), tested automatically, not yet used by other people.
+
+| What | Status |
+|---|---|
+| [Keep Line Endings](downloads/keep-line-endings-0.1.0.vsix), VS Code extension: saving a file with mixed LF and CRLF no longer rewrites every line | **Tested on Linux only.** It replaces files on disk after saving, so use version control, above all on Windows and macOS. Install: Extensions > ... > Install from VSIX |
+| [Strict multiple choice](downloads/qtype_strictchoice.zip), question type for Moodle 5.0 to 5.3: full mark only for exactly the right choices | Try it on a test site first. No Moodle app support; MySQL is untested. GPL-3.0-or-later |
+| [EN16931 Invoice XML](downloads/en16931-invoice-xml-free.zip) for WooCommerce: orders and refunds as UBL / Peppol XML | Sends nothing itself. Not checked by an accountant: have your first files checked. No tax advice. GPL-2.0-or-later |
+| [Duebook](duebook/), self-hosted web app: the last day to cancel a contract, warranties, inspections, expiring documents | Source with Dockerfile. No outside security review. AGPL-3.0 |
+| [en16931-ubl](en16931-ubl/), TypeScript library: create, read and check EN 16931 e-invoices (UBL) | Source, not on npm. No Factur-X or XRechnung rules. No tax advice. AGPL-3.0 |
+
 ## Problems
 
 Open an issue. Please don't post private files or customer data.

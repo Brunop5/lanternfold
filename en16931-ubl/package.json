@@ -1,0 +1,39 @@
+{
+  "name": "en16931-ubl",
+  "version": "0.1.0",
+  "description": "Create, read and check EN 16931 e-invoices (UBL 2.1, Peppol BIS Billing 3.0) in TypeScript, with exact amounts and readable errors",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "author": "Lanternfold",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --no-warnings --test tests/lib.test.ts"
+  },
+  "keywords": [
+    "en16931",
+    "peppol",
+    "ubl",
+    "e-invoice",
+    "einvoicing",
+    "xrechnung",
+    "bis billing",
+    "typescript"
+  ]
+}

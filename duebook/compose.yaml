@@ -1,0 +1,27 @@
+services:
+  duebook:
+    build: .
+    # The page is reachable only from this machine. Put a reverse proxy with
+    # HTTPS in front of it before opening it to others.
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["duebook:/data"]
+    environment:
+      TZ: Europe/Bratislava
+      BASE_URL: ""            # https://due.example.org
+      TRUST_PROXY: ""         # 1 if a reverse proxy adds X-Forwarded-For
+      REMIND_HOUR: "7"
+      SMTP_HOST: ""           # empty: no mails
+      SMTP_SECURITY: starttls # or tls, or none (only without a password)
+      SMTP_USER: ""
+      SMTP_FROM: ""
+      # SMTP_PASS_FILE: /run/secrets/smtp
+    # secrets: [smtp]
+    read_only: true
+    tmpfs: ["/tmp:uid=65532,mode=700"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  duebook:
+# secrets:
+#   smtp: { file: ./smtp-password.txt }

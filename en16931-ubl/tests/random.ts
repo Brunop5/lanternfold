@@ -1,0 +1,28 @@
+// node tests/random.ts OUT_FOLDER COUNT      random but correct invoices, to be judged by the official rules (Oracle.java)
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { type Invoice, type Line, toUBL, type VatCategory } from '../src/index.ts';
+let seed = 1; const rnd = (): number => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+const pick = <T>(l: readonly T[]): T => l[Math.floor(rnd() * l.length)]!, chance = (p: number): boolean => rnd() < p, dec = (max: number, d: number): string => (rnd() * max).toFixed(d);
+export function randomInvoice(): Invoice {
+  const special = chance(.35) ? pick(['AE', 'K', 'G', 'O', 'E', 'Z'] as VatCategory[]) : undefined, rates = ['23', '19', '5', '10.5', '7.7', '20'];
+  const vat = () => special === 'O' ? { category: special } : special && (special !== 'E' && special !== 'Z' || chance(.5)) ? { category: special, rate: 0 } : special ? { category: special, rate: '0' } : { category: 'S' as const, rate: pick(rates) };
+  const ac = () => chance(.5) ? { amount: dec(5, 2), reason: 'Služba & <ďalšie>' } : { percent: dec(15, pick([0, 1, 2])), base: dec(300, 2), reasonCode: '' };
+  const allowance = () => { const a = ac(); return 'percent' in a ? { ...a, reasonCode: '95' } : a; }, charge = () => { const a = ac(); return 'percent' in a ? { ...a, reasonCode: 'FC' } : a; };
+  const credit = chance(.3), vatId = special !== 'O', currency = pick(['EUR', 'CZK', 'EUR', 'HUF']);
+  const line = (): Line => { const price = dec(500, pick([0, 2, 3, 5])); return {
+    name: pick(['Práca', 'Hosting "Pro"', "L'été <1>", '漢字']), quantity: (chance(.1) ? '-' : '') + dec(50, pick([0, 1, 3])), price, vat: vat(), ...(chance(.3) && { unit: pick(['HUR', 'KGM', 'DAY']) }), ...(chance(.2) && { priceQuantity: pick([10, 100, 3, 1000]) }), ...(chance(.2) && { grossPrice: (+price + 10).toFixed(5) }),
+    ...(chance(.25) && { allowances: [allowance()] }), ...(chance(.2) && { charges: [charge(), charge()] }), ...(chance(.2) && { description: 'Popis\nviac riadkov', note: 'Poznámka' }), ...(chance(.2) && { sellerItemId: 'A-1', buyerItemId: 'B 2', standardItemId: { id: '04012345123456', scheme: '0160' }, classifications: [{ code: '12345678', list: 'STI', listVersion: '26' }], originCountry: 'DE', attributes: [{ name: 'Farba', value: 'modrá' }] }),
+    ...(chance(.1) && { period: { start: '2027-01-05', end: '2027-01-20' }, orderLine: '3', object: { id: 'M-55', scheme: 'ABZ' }, accountingCost: '4025' }) }; };
+  return {
+    kind: credit ? 'creditNote' : 'invoice', number: `2027/${Math.floor(rnd() * 1e6)}`, issueDate: '2027-01-31', currency, buyerReference: 'REF-1',
+    ...(!credit && { dueDate: '2027-02-14' }), ...(chance(.3) && { notes: ['Ďakujeme & dovidenia'] }), ...(chance(.3) && { orderReference: 'PO1', contractReference: 'C1', projectReference: 'P1', despatchReference: 'D1', receiptReference: 'R1', tenderReference: 'T1', object: { id: 'X', scheme: 'ABZ' }, salesOrderReference: 'S1', accountingCost: '77' }), ...((credit || chance(.1)) && { precedingInvoices: [{ number: 'F1', date: '2026-12-31' }] }), ...(chance(.2) && { period: { start: '2027-01-01', end: '2027-01-31' } }),
+    ...(chance(.2) && { attachments: [{ id: 'A1', description: 'Výkaz', mimeCode: 'application/pdf', filename: 'výkaz.pdf', content: 'JVBERi0=' }, { id: 'A2', url: 'https://example.org/a?b=1&c=2' }] }), ...(currency !== 'EUR' && chance(.5) && !special && { taxCurrency: { currency: 'EUR', vatTotal: '0.00' } }),
+    seller: { name: 'Dodávateľ s. r. o.', tradingName: 'Dodávka', endpoint: { id: '2120000000', scheme: '0245' }, legalId: { id: '36000000' }, ...(vatId && { vatId: 'SK2120000000' }), legalInfo: 'Zapísaná v registri', address: { street: 'Hlavná 1', city: 'Bratislava', zip: '811 01', country: 'SK', ...(chance(.2) && { street2: 'Vchod B', line3: '3. poschodie', region: 'BA' }) }, ...(chance(.5) && { contact: { name: 'Účtáreň', phone: '+421 2 000', email: 'a@example.org' } }) },
+    buyer: { name: 'Odběratel a.s.', endpoint: { id: '4012345000009', scheme: '0088' }, ids: [{ id: '4012345000009', scheme: '0088' }], legalId: { id: '12345678' }, ...(vatId && { vatId: 'CZ12345678' }), address: { city: 'Praha', country: 'CZ' } },
+    ...(chance(.1) && { payee: { name: 'Faktoring', id: { id: 'F-1' }, legalId: { id: '777' } } }), ...(vatId && chance(.1) && { taxRepresentative: { name: 'Zástupca', vatId: 'CZ99999999', address: { city: 'Brno', country: 'CZ' } } }), ...((special === 'K' || chance(.3)) && { delivery: { date: '2027-01-30', name: 'Sklad', address: { city: 'Brno', country: 'CZ' }, locationId: { id: '4012345000009', scheme: '0088' } } }),
+    payment: [pick([{ meansCode: '30', reference: 'VS123', iban: 'SK3112000000198742637541', bic: 'TATRSKBX', accountName: 'Účet' }, { meansCode: '59', mandate: 'M1', debitedIban: 'SK3112000000198742637541' }, { meansCode: '48', card: { number: '1234', network: 'VISA', holder: 'E. N.' } }, { meansCode: '10', meansText: 'Hotovosť' }])], ...(chance(.3) && { paymentTerms: '14 dní' }), ...(chance(.1) && { creditorId: 'SK00ZZZ0000' }),
+    lines: Array.from({ length: 1 + Math.floor(rnd() * 6) }, line), ...(chance(.3) && { allowances: [{ ...allowance(), vat: vat() }] }), ...(chance(.3) && { charges: [{ ...charge(), vat: vat() }] }), ...(chance(.2) && { prepaid: '10.50' }), ...(chance(.1) && { rounding: '0.02' }),
+    ...(special === 'E' && { exemptions: { E: { reason: 'Oslobodené od dane' } } }),
+  };
+}
+if (process.argv[2]?.includes('/')) { mkdirSync(process.argv[2], { recursive: true }); for (let i = 0; i < +(process.argv[3] ?? 500); i++) writeFileSync(`${process.argv[2]}/r${String(i).padStart(5, '0')}.xml`, toUBL(randomInvoice())); }

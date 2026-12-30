@@ -1,0 +1,76 @@
+{{define "top"}}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Duebook</title><link rel="stylesheet" href="/style.css"></head><body>
+<header><div><b>Duebook</b>{{if .Me}}<a href="/">Next</a><a href="/items">All entries</a><a href="/report">Report</a><a href="/settings">Settings</a><a class="button" href="/items/new">Add</a><form method="post" action="/logout"><button class="plain">Log out {{.Me.Name}}</button></form>{{end}}</div></header><main>{{end}}
+{{define "bottom"}}</main></body></html>{{end}}
+
+{{define "message"}}{{template "top" .}}<h1>{{.Title}}</h1><p class="card">{{.Text}}</p><p>Use the back button of your browser to return to your entries.</p>{{template "bottom" .}}{{end}}
+
+{{define "login"}}{{template "top" .}}{{if .Setup}}<h1>Create the first user</h1><form class="card" method="post" action="/setup">
+<label>Setup code <small>printed in the log of the server</small><input name="code" required autocomplete="off"></label>
+<label>User name<input name="name" required maxlength="60" autocomplete="username"></label>
+<label>E-mail for reminders <small>optional</small><input name="email" type="email"></label>
+<label>Password <small>at least 10 characters</small><input name="password" type="password" minlength="10" required autocomplete="new-password"></label><p><button>Create</button></p></form>
+{{else}}<h1>Log in</h1>{{if .Error}}<p class="card error" role="alert">{{.Error}}</p>{{end}}<form class="card" method="post" action="/login">
+<label>User name<input name="name" required autofocus autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><p><button>Log in</button></p></form>{{end}}{{template "bottom" .}}{{end}}
+
+{{define "rows"}}<table><tr><th>Entry</th><th class="hide">Kind</th><th>Next deadline</th></tr>{{range .}}<tr><td><a href="/items/{{.ID}}">{{.Title}}</a>{{if .Party}}<br><span class="dim">{{.Party}}</span>{{end}}</td><td class="hide">{{kind .Kind}}</td>
+<td>{{if .Due.Date.IsZero}}<span class="dim">{{.Due.Note}}</span>{{else}}{{.Due.What}}<br>{{day .Due.Date}} <span class="{{level .Left}}">{{indays .Left}}</span>{{end}}</td></tr>{{end}}</table>{{end}}
+
+{{define "home"}}{{template "top" .}}<h1>What comes next</h1>
+{{if .NoMail}}<p class="card">You will not get reminder mails yet: {{if .Me.Email}}no mail server is set up (SMTP_HOST).{{else}}enter your e-mail address in the <a href="/settings">settings</a>.{{end}}</p>{{end}}
+{{if .Late}}<h2>Overdue</h2>{{template "rows" .Late}}{{end}}{{if .Soon}}<h2>In the next 30 days</h2>{{template "rows" .Soon}}{{end}}{{if .Later}}<h2>Later</h2>{{template "rows" .Later}}{{end}}
+{{if not .Total}}<div class="card"><p>Nothing here yet. Start with the contract that annoys you most.</p><p><a class="button" href="/items/new">Add an entry</a></p></div>{{else if not (or .Late .Soon .Later)}}<p class="card">No deadlines in sight.</p>{{end}}{{template "bottom" .}}{{end}}
+
+{{define "list"}}{{template "top" .}}<h1>All entries</h1><form class="row" method="get"><label>Search<input name="q" value="{{.Q}}"></label>
+<label>Kind<br><select name="kind"><option value="">All</option>{{range .Kinds}}<option value="{{.ID}}" {{if eq .ID $.Kind}}selected{{end}}>{{.Name}}</option>{{end}}</select></label>
+<label>Show<br><select name="status"><option value="active">Active</option><option value="ended" {{if eq .Status "ended"}}selected{{end}}>Archive</option></select></label><button>Show</button></form><br>
+{{if .Rows}}{{template "rows" .Rows}}{{else}}<p class="card">Nothing found.</p>{{end}}{{template "bottom" .}}{{end}}
+
+{{define "choose"}}{{template "top" .}}<h1>What do you want to add?</h1><table>
+<tr><td><a class="button" href="/items/new?kind=contract">Contract</a></td><td>Subscription, insurance, rent, supplier. Shows the last day to cancel.</td></tr>
+<tr><td><a class="button" href="/items/new?kind=warranty">Warranty</a></td><td>A purchase with its receipt. Shows the last day of the warranty.</td></tr>
+<tr><td><a class="button" href="/items/new?kind=inspection">Inspection</a></td><td>Something that must be checked again and again: boiler, extinguisher, ladder, vehicle.</td></tr>
+<tr><td><a class="button" href="/items/new?kind=document">Document</a></td><td>Passport, licence, certificate, permit: anything with an expiry date.</td></tr></table>{{template "bottom" .}}{{end}}
+
+{{define "form"}}{{template "top" .}}{{with .X}}<h1>{{if .ID}}Edit {{.Title}}{{else}}New {{kind .Kind}}{{end}}</h1><form class="card" method="post"><input type="hidden" name="kind" value="{{.Kind}}">
+<label>Title<input name="title" value="{{.Title}}" required maxlength="200"></label>
+<label>{{if eq .Kind "contract"}}Other party{{else if eq .Kind "warranty"}}Shop or maker{{else if eq .Kind "inspection"}}Inspected by{{else}}Issued by{{end}} <small>optional</small><input name="party" value="{{.Party}}" maxlength="200"></label>
+<label>{{if eq .Kind "contract"}}Contract number{{else if eq .Kind "warranty"}}Serial or receipt number{{else}}Number{{end}} <small>optional</small><input name="ref" value="{{.Ref}}" maxlength="200"></label>
+<label>Cost <small>optional, for example 29 EUR a month</small><input name="cost" value="{{.Cost}}" maxlength="100"></label>
+{{if eq .Kind "contract"}}<label>First day of the contract<input type="date" name="start" value="{{day .Start}}"></label>
+<label>Minimum term in months <small>0: can be cancelled at any time</small><input type="number" name="term_months" min="0" max="1200" value="{{.TermMonths}}"></label>
+<label>Then renews by months <small>0: ends by itself</small><input type="number" name="renew_months" min="0" max="1200" value="{{.RenewMonths}}"></label>
+<label>Notice period<br><input type="number" name="notice" min="0" max="1000" value="{{.Notice}}"> <select name="notice_unit" aria-label="Unit"><option {{if eq .NoticeUnit "days"}}selected{{end}}>days</option><option {{if eq .NoticeUnit "weeks"}}selected{{end}}>weeks</option><option {{if eq .NoticeUnit "months"}}selected{{end}}>months</option></select> <small>before the end of the term</small></label>
+{{else if eq .Kind "warranty"}}<label>Bought or delivered on<input type="date" name="start" value="{{day .Start}}"></label><label>Warranty in months<input type="number" name="term_months" min="0" max="1200" value="{{.TermMonths}}"></label>
+{{else if eq .Kind "inspection"}}<label>Last inspection<input type="date" name="start" value="{{day .Start}}"></label>
+<label>Repeat every<br><input type="number" name="interval" min="0" max="1000" value="{{.Interval}}"> <select name="interval_unit" aria-label="Unit"><option {{if eq .IntervalUnit "days"}}selected{{end}}>days</option><option {{if eq .IntervalUnit "weeks"}}selected{{end}}>weeks</option><option {{if eq .IntervalUnit "months"}}selected{{end}}>months</option><option {{if eq .IntervalUnit "years"}}selected{{end}}>years</option></select></label>
+{{else}}<label>Expires on<input type="date" name="start" value="{{day .Start}}"></label>{{end}}
+<label>Remind before the deadline <small>days, separated by commas{{if eq .Kind "inspection"}}; overdue inspections are repeated every week{{end}}</small><input name="leads" value="{{.Leads}}"></label>{{end}}
+<label>Responsible <small>gets the reminders</small><br><select name="user_id"><option value="0">Everyone</option>{{range .Users}}<option value="{{.ID}}" {{if eq .ID $.X.UserID}}selected{{end}}>{{.Name}}</option>{{end}}</select></label>
+<label>Notes<textarea name="notes" maxlength="20000">{{.X.Notes}}</textarea></label><p><button>Save</button></p></form>{{template "bottom" .}}{{end}}
+
+{{define "show"}}{{template "top" .}}{{with .X}}<h1>{{.Title}}</h1><div class="card"><p class="big">{{if .Due.Date.IsZero}}{{.Due.Note}}{{else}}{{.Due.What}}: <b>{{day .Due.Date}}</b> <span class="{{level .Left}}">{{indays .Left}}</span>{{end}}</p>
+{{if eq .Due.What "Last day to cancel"}}<p>Your notice must have arrived by then. Otherwise the contract goes on after {{day .Due.TermEnd}}. <span class="dim">Worked out from your entries; the contract itself decides.</span></p>{{end}}
+<dl><dt>Kind</dt><dd>{{kind .Kind}}</dd>{{if .Party}}<dt>With</dt><dd>{{.Party}}</dd>{{end}}{{if .Ref}}<dt>Number</dt><dd>{{.Ref}}</dd>{{end}}{{if .Cost}}<dt>Cost</dt><dd>{{.Cost}}</dd>{{end}}
+{{if not .Start.IsZero}}<dt>{{if eq .Kind "contract"}}Began{{else if eq .Kind "warranty"}}Bought{{else if eq .Kind "inspection"}}Last inspection{{else}}Expires{{end}}</dt><dd>{{day .Start}}</dd>{{end}}
+{{if and (eq .Kind "contract") .TermMonths}}<dt>Term</dt><dd>{{.TermMonths}} months{{if .RenewMonths}}, then renews by {{.RenewMonths}}{{end}}; notice {{.Notice}} {{.NoticeUnit}}</dd>{{end}}{{if .Interval}}<dt>Repeats</dt><dd>every {{.Interval}} {{.IntervalUnit}}</dd>{{end}}
+{{if not .Cancelled.IsZero}}<dt>Cancelled</dt><dd>{{day .Cancelled}}</dd>{{end}}<dt>Responsible</dt><dd>{{or .UserName "Everyone"}}</dd><dt>Reminders</dt><dd>{{or .Leads "none"}} days before</dd></dl>{{if .Notes}}<p class="notes">{{.Notes}}</p>{{end}}
+<p><a class="button plain" href="/items/{{.ID}}/edit">Edit</a></p></div>
+<div class="card"><form method="post" action="/items/{{.ID}}/act"><div class="row"><label>Date<input type="date" name="date" value="{{$.Today}}"></label><label>Note <small>optional</small><input name="text" maxlength="2000"></label></div><p class="row">
+{{if eq .Status "ended"}}<button name="do" value="reopen">Take back from the archive</button>{{else}}{{if eq .Kind "inspection"}}<button name="do" value="done">Inspection done</button>{{end}}{{if eq .Kind "contract"}}{{if .Cancelled.IsZero}}<button name="do" value="cancel">I have cancelled</button>{{else}}<button name="do" value="uncancel">Undo the cancellation</button>{{end}}{{end}}<button class="plain" name="do" value="end">Move to the archive</button>{{end}}<button class="plain" name="do" value="note">Only add the note</button></p></form></div>
+<h2>Files</h2>{{if $.Docs}}<table>{{range $.Docs}}<tr><td><a href="/docs/{{.ID}}">{{.Name}}</a></td><td class="dim">{{size .Size}}</td><td class="dim hide">{{.Created}}</td><td><form class="inline" method="post" action="/docs/{{.ID}}/delete"><button class="danger" aria-label="Delete {{.Name}}">Delete</button></form></td></tr>{{end}}</table><br>{{end}}
+<form class="card row" method="post" action="/items/{{.ID}}/docs" enctype="multipart/form-data"><label>Add files <small>up to 25 MB</small><input type="file" name="file" multiple required></label><button>Upload</button></form>
+<h2>History</h2><table>{{range $.Events}}<tr><td>{{.Date}}</td><td class="notes">{{.Text}}</td><td class="dim">{{.Who}}</td></tr>{{end}}</table>
+<h2>Delete</h2><form class="card" method="post" action="/items/{{.ID}}/act"><label><input type="checkbox" name="confirm" value="yes" required> Delete this entry with its files and history</label><p><button class="danger" name="do" value="delete">Delete</button></p></form>{{end}}{{template "bottom" .}}{{end}}
+
+{{define "report"}}{{template "top" .}}<h1>Inspection report, {{.Today}}</h1><p>{{len .Entries}} things to inspect, {{if .Late}}<span class="late">{{.Late}} overdue</span>{{else}}none overdue{{end}}. <span class="noprint dim">Print this page or save it as PDF with your browser.</span></p>
+{{range .Entries}}<div class="card"><h2>{{.X.Title}}</h2><dl>{{if .X.Ref}}<dt>Number</dt><dd>{{.X.Ref}}</dd>{{end}}{{if .X.Party}}<dt>Inspected by</dt><dd>{{.X.Party}}</dd>{{end}}<dt>Interval</dt><dd>{{.X.Interval}} {{.X.IntervalUnit}}</dd>{{if not .X.Start.IsZero}}<dt>Last</dt><dd>{{day .X.Start}}</dd>{{end}}<dt>Next</dt><dd>{{if .X.Due.Date.IsZero}}{{.X.Due.Note}}{{else}}{{day .X.Due.Date}} <span class="{{level .X.Left}}">{{indays .X.Left}}</span>{{end}}</dd><dt>Responsible</dt><dd>{{or .X.UserName "Everyone"}}</dd>
+<dt>Records</dt><dd>{{range .Events}}{{.Date}} {{.Text}} ({{.Who}})<br>{{else}}none{{end}}</dd><dt>Proof</dt><dd>{{range .Docs}}{{.Name}}<br>{{else}}none{{end}}</dd></dl></div>{{end}}{{template "bottom" .}}{{end}}
+
+{{define "settings"}}{{template "top" .}}<h1>Settings</h1>{{if .Done}}<p class="card ok" role="status">Done.</p>{{end}}
+<h2>Reminders</h2><div class="card"><form class="row" method="post"><label>Your e-mail address<input type="email" name="email" value="{{.Me.Email}}"></label><button name="do" value="email">Save</button></form>
+{{if .SMTP}}<form method="post"><p>Mail server: {{.SMTP.Host}} <button class="plain" name="do" value="testmail">Send a test mail</button></p></form>{{else}}<p class="dim">No mail server is set up. Set SMTP_HOST and the other values described in the README, then restart.</p>{{end}}</div>
+<h2>Calendar</h2><div class="card"><p>Subscribe to this address in your calendar program. Anyone who has it can see your deadlines.</p><p><code>{{.Calendar}}</code></p><form method="post"><button class="plain" name="do" value="calendar">Make a new address</button></form></div>
+<h2>Password</h2><form class="card" method="post"><label>Current password<input type="password" name="old" required autocomplete="current-password"></label><label>New password <small>at least 10 characters</small><input type="password" name="password" minlength="10" required autocomplete="new-password"></label><p><button name="do" value="password">Change and log out other devices</button></p></form>
+{{if .Me.Admin}}<h2>Users</h2><table>{{range .Users}}<tr><td>{{.Name}}{{if .Admin}} <span class="dim">administrator</span>{{end}}</td><td class="hide">{{.Email}}</td><td>{{if ne .ID $.Me.ID}}<form class="inline" method="post" action="/users"><input type="hidden" name="id" value="{{.ID}}"><button class="danger" name="do" value="delete" aria-label="Delete {{.Name}}">Delete</button></form>{{end}}</td></tr>{{end}}</table><br>
+{{if .Full}}<p class="card">The free version has two users. The paid version has no limit.</p>{{else}}<form class="card" method="post" action="/users"><label>User name<input name="name" required maxlength="60"></label><label>E-mail <small>optional</small><input type="email" name="email"></label><label>First password <small>at least 10 characters</small><input type="password" name="password" minlength="10" required autocomplete="new-password"></label><label><input type="checkbox" name="admin" value="1"> Administrator</label><p><button name="do" value="add">Add user</button></p></form>{{end}}
+<h2>Your data</h2><div class="card"><p><a class="button" href="/backup">Download a backup</a> <a class="button plain" href="/export.zip">Export as CSV, JSON and files</a></p><p class="dim">A backup is also written to the folder "backups" every night; the last seven are kept.</p></div>{{end}}{{template "bottom" .}}{{end}}
