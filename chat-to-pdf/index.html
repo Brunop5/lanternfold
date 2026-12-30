@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Chat to PDF: turn a WhatsApp export into a numbered, searchable PDF</title><link rel="canonical" href="https://brunop5.github.io/lanternfold/chat-to-pdf/">
+<meta name="description" content="Turn an exported WhatsApp chat (.txt or .zip) into a clean, paginated, searchable PDF with message numbers, date filter, photo thumbnails and a SHA-256 of the source file. Everything runs in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="brand">Chat to PDF</p>
+  <p class="priv">Your chat stays on this device. This page is blocked from sending data anywhere.</p>
+</header>
+<main>
+  <section class="intro" id="intro">
+    <h1>Turn a WhatsApp export into a PDF you can search, cite and print</h1>
+    <p>Every message gets a number. Every page names the source file. Dates are written year-month-day, so nobody has to guess.</p>
+  </section>
+
+  <label class="drop" id="drop" for="file">
+    <input type="file" id="file" accept=".txt,.zip,text/plain,application/zip">
+    <span class="big">Choose the exported file</span>
+    <span>or drop the .zip or .txt here</span>
+  </label>
+  <p class="tryit" id="tryit">No export at hand? <button type="button" class="link" id="sample">Open a made-up sample chat</button></p>
+  <p id="error" role="alert" hidden></p>
+  <p id="busy" role="status" hidden></p>
+
+  <div id="work" hidden>
+    <section class="panel" id="datebox">
+      <h2>Day or month first?</h2>
+      <p id="dateReason"></p>
+      <div id="dateChoices" role="radiogroup" aria-label="Order of day and month"></div>
+    </section>
+    <div class="cols">
+      <form id="settings" class="panel" autocomplete="off">
+        <h2>What goes into the PDF</h2>
+        <label class="full">Title<input type="text" id="title" maxlength="120"></label>
+        <div class="two">
+          <label>From<input type="date" id="from"></label>
+          <label>To<input type="date" id="to"></label>
+        </div>
+        <fieldset><legend>People</legend><div id="people"></div></fieldset>
+        <label class="check"><input type="checkbox" id="system" checked> System notes (joined, left, encryption)</label>
+        <label class="check"><input type="checkbox" id="thumbs" checked> Photo thumbnails</label>
+        <label class="check"><input type="checkbox" id="stamps"> Original timestamp beside each message</label>
+        <label class="full">Paper<select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+        <p id="selection" class="selection" role="status"></p>
+        <p id="limit" class="note" hidden></p>
+        <button type="submit" id="make">Create PDF</button>
+        <progress id="progress" max="1" value="0" hidden></progress>
+        <div id="result" role="status"></div>
+      </form>
+      <section class="panel preview" aria-label="Preview">
+        <h2>Preview</h2>
+        <dl id="facts"></dl>
+        <ul id="notes"></ul>
+        <ol id="messages"></ol>
+        <p id="more" class="note"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="help">
+    <h2>How to export a chat</h2>
+    <p><b>iPhone:</b> open the chat, tap its name at the top, then Export Chat. <b>Android:</b> open the chat, tap the three dots, then More, then Export chat. Choose to include media if you want photos in the PDF. WhatsApp limits how many messages one export holds, so long chats can start later than you expect. Compare the first date in the preview.</p>
+    <h2>What a PDF cannot do</h2>
+    <p>This PDF does not prove that a chat is real, complete or unchanged. An export is a plain text file and can be edited before it is converted. The SHA-256 value only shows whether a file you hold is the same one used here. Keep the phone and the original export. Whether a court accepts such a copy depends on the court. This page gives no legal advice.</p>
+  </section>
+</main>
+<footer>
+  <p>Made with AI (Claude). Not made by, or connected with, WhatsApp or Meta. Text uses <a href="fonts/OFL.txt">Noto Sans</a> (SIL Open Font License).</p>
+</footer>
+<script src="parser.js"></script>
+<script src="files.js"></script>
+<script src="fonts/fonts.js"></script>
+<script src="pdf.js"></script>
+<script src="report.js"></script>
+<script src="app.js"></script>
+<p class="small"><a href="../">More free tools</a> · <a href="https://github.com/Brunop5/lanternfold/issues">Report a problem</a> · Free test version, made with AI (Claude)</p>
+</body>
+</html>

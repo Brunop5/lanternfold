@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Seating plan maker: keep families together and rivals apart</title><link rel="canonical" href="https://brunop5.github.io/lanternfold/seating-plan/">
+<meta name="description" content="Paste your guest list, say who sits together and who must not, and get a seating plan. Print the floor plan, table lists and place cards. Runs in your browser, the guest list is not uploaded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="seating">
+<header>
+  <nav aria-label="Tools"><a href="index.html" aria-current="page">Seating plan</a><a href="bingo.html">Bingo cards</a></nav>
+  <p>The guest list stays on this device.</p>
+</header>
+<main>
+  <div class="side">
+    <h1>Seating plan</h1>
+    <section>
+      <label for="guests"><b>Guests</b></label>
+      <p class="hint" id="gh">One line for people who sit together, names separated by commas. End a line with a colon to start a circle, such as <i>Work friends:</i>. Put diets in brackets. <i>Mark +1</i> adds a guest without a name.</p>
+      <textarea id="guests" rows="12" spellcheck="false" aria-describedby="gh" placeholder="Bride's family:&#10;Anna Novak, Peter Novak, Ema (child)&#10;Maria Kovac (vegan)&#10;&#10;Work friends:&#10;Tom Hill, Lucy Hill"></textarea>
+      <p class="row"><span id="gcount" role="status"></span><label class="link">Import CSV<input type="file" id="csv" accept=".csv,.tsv,.txt,text/csv"></label><button class="link" type="button" id="sample">Fill in an example</button></p>
+      <ul class="msgs" id="gwarn"></ul>
+    </section>
+    <section>
+      <b>Tables</b>
+      <form class="add" id="addTables" autocomplete="off">
+        <label>Add<input type="number" id="tn" min="1" max="60" value="5" required></label>
+        <label>Shape<select id="ts"><option value="round">round</option><option value="long">long</option><option value="head">one-sided</option></select></label>
+        <label>Seats<input type="number" id="tc" min="1" max="60" value="8" required></label>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="tables"></ul>
+      <p id="tcount" class="hint" role="status"></p>
+    </section>
+    <section>
+      <b>Rules</b>
+      <form class="add rules" id="addRule" autocomplete="off">
+        <label>Guest<input id="ra" list="names" required></label>
+        <label>Rule<select id="rt"><option value="apart">not at the same table as</option><option value="together">at the same table as</option><option value="table">at table</option></select></label>
+        <label id="rbl">Guest<input id="rb" list="names"></label>
+        <label id="rtl" hidden>Table<select id="rtab"></select></label>
+        <button type="submit">Add rule</button>
+      </form>
+      <p id="rerr" class="bad" role="alert" hidden></p>
+      <ul id="rules"></ul>
+      <datalist id="names"></datalist>
+    </section>
+    <section>
+      <label class="check"><input type="checkbox" id="spread" checked> Spread free seats over all tables</label>
+      <ul class="msgs" id="conflicts"></ul>
+    </section>
+  </div>
+  <div class="stage">
+    <div class="bar">
+      <button type="button" class="main" id="arrange">Arrange guests</button>
+      <button type="button" id="again">Try another plan</button>
+      <button type="button" id="undo">Undo</button>
+      <button type="button" id="unpin">Unpin all</button>
+      <span class="zoom"><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span>
+    </div>
+    <p id="hint" class="hint" role="status">Drag a guest to another seat, or select a guest and then a seat. Guests you move are pinned and stay there when you arrange again. Drag a table to move it.</p>
+    <div id="tray" aria-label="Guests without a seat"></div>
+    <div id="room" tabindex="-1"></div>
+    <ul class="msgs" id="review"></ul>
+    <section class="out">
+      <label>Event name<input id="title" maxlength="80" placeholder="Anna and Peter, 12 June"></label>
+      <div class="bar">
+        <button type="button" data-print="plan">Print floor plan</button>
+        <button type="button" data-print="tables">Print table lists</button>
+        <button type="button" data-print="az">Print A to Z list</button>
+        <button type="button" data-print="cards">Print place cards</button>
+        <button type="button" data-print="signs">Print table signs</button>
+      </div>
+      <div class="opts"><label class="check"><input type="checkbox" id="fold" checked> Folded place cards that stand up</label>
+      <label class="check"><input type="checkbox" id="mark"> Notes on place cards (for the kitchen)</label></div>
+      <p class="hint" id="limit"></p>
+      <p class="row"><button type="button" class="link" id="save">Save plan as a file</button><label class="link">Open a saved plan<input type="file" id="load" accept=".json,application/json"></label><button type="button" class="link" id="clear">Start over</button></p>
+    </section>
+  </div>
+</main>
+<footer><p>Made with AI (Claude). The plan is kept in this browser until you clear it.</p></footer>
+<div id="print" aria-hidden="true"></div>
+<script src="seating.js"></script>
+<script src="pro.js"></script>
+<script src="seating-app.js"></script>
+<p class="small"><a href="../">More free tools</a> · <a href="https://github.com/Brunop5/lanternfold/issues">Report a problem</a> · Free test version, made with AI (Claude)</p>
+</body>
+</html>

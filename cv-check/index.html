@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<title>CV check and builder</title><meta name="description" content="Shows what software can read from your CV, compares it with a job advert, and builds a clean PDF or DOCX. English and Slovak."><link rel="canonical" href="https://brunop5.github.io/lanternfold/cv-check/"><link rel="stylesheet" href="style.css"></head><body>
+<header><div><h1 data-t="h1"></h1><p data-t="lead"></p></div><label><span data-t="lang"></span> <select id="ui"><option value="en">English</option><option value="sk">Slovenčina</option></select></label></header>
+<nav role="tablist"><button role="tab" id="tb-check" aria-controls="p-check" data-t="tabCheck"></button><button role="tab" id="tb-build" aria-controls="p-build" data-t="tabBuild"></button><button role="tab" id="tb-ad" aria-controls="p-ad" data-t="tabAd"></button><button role="tab" id="tb-known" aria-controls="p-known" data-t="tabKnown"></button></nav>
+<main>
+<section id="p-check" role="tabpanel" aria-labelledby="tb-check">
+<div class="card"><label class="file"><span data-t="file"></span><input type="file" id="file" accept=".pdf,.docx,.txt,application/pdf"></label>
+<label><span data-t="paste"></span><textarea id="text" rows="10" spellcheck="false"></textarea></label>
+<div><button type="button" class="p" id="run" data-t="run"></button> <button type="button" id="toBuild" data-t="toBuild"></button></div><p id="fmsg" role="status"></p></div>
+<div id="res" aria-live="polite"></div>
+<details id="views" class="card" hidden><summary data-t="views"></summary><p class="small" data-t="viewsHint"></p><div class="two"><div><h3 data-t="stored"></h3><pre id="v1"></pre></div><div><h3 data-t="rows"></h3><pre id="v2"></pre></div></div></details>
+</section>
+<section id="p-build" role="tabpanel" aria-labelledby="tb-build" hidden>
+<div class="card bar"><label><span data-t="cvlang"></span> <select id="cvlang"><option value="en">English</option><option value="sk">Slovenčina</option></select></label>
+<label><span data-t="version"></span> <select id="ver"></select></label><button type="button" id="saveVer" data-t="saveVer"></button><button type="button" id="delVer" data-t="delVer"></button></div>
+<form id="form" autocomplete="off"></form>
+<div class="card bar sticky"><button type="button" class="p" id="pdf" data-t="pdf"></button><button type="button" id="docx"></button><button type="button" id="self" data-t="self"></button><button type="button" id="clear" data-t="clear"></button><span id="bmsg" role="status"></span></div>
+</section>
+<section id="p-ad" role="tabpanel" aria-labelledby="tb-ad" hidden><div class="card"><p data-t="adHint"></p><label><span data-t="ad"></span><textarea id="ad" rows="9"></textarea></label><label><span data-t="adCv"></span> <select id="adsrc"><option value="check" data-t="srcCheck"></option><option value="build" data-t="srcBuild"></option></select></label><button type="button" class="p" id="cmp" data-t="cmp"></button></div><div id="adres" aria-live="polite"></div></section>
+<section id="p-known" role="tabpanel" aria-labelledby="tb-known" hidden><div class="card" id="known"></div></section>
+</main>
+<footer class="small" data-t="foot"></footer>
+<script src="lib/fonts.js"></script><script src="lib/docgen.js"></script><script src="lib/core.js"></script><script src="lang.js"></script><script src="app.js"></script><p class="small"><a href="../">More free tools</a> · <a href="https://github.com/Brunop5/lanternfold/issues">Report a problem</a> · Free test version, made with AI (Claude)</p>
+</body></html>

@@ -9,6 +9,15 @@ Downloads are in the folder [downloads](downloads). Open a file there and choose
 | [`continued-r-0.1.0.zip`](downloads/continued-r-0.1.0.zip) | R and R Markdown for IntelliJ-based IDEs 2026.3, with R 4.6. **Early preview for Ubuntu 24.04 (x64) only** |
 | [`continued-r-0.1.0-source.tar.gz`](downloads/continued-r-0.1.0-source.tar.gz) | The complete source of the above, with all changes |
 | [`handover-docs-free.zip`](downloads/handover-docs-free.zip) | WordPress plugin: instructions for your clients inside the admin area |
+| [`eink-planner-maker-free-1.0.zip`](downloads/eink-planner-maker-free-1.0.zip) | Makes linked PDF planners for e-ink tablets |
+| [`printable-family-tree-free-1.0.zip`](downloads/printable-family-tree-free-1.0.zip) | Turns a GEDCOM file into a chart you can print |
+| [`bank-statement-converter-free-1.0.zip`](downloads/bank-statement-converter-free-1.0.zip) | camt.053, MT940 and GPC to CSV and Excel |
+
+**Tools in the browser:** [chat export to PDF, seating plan, bingo cards, meal planner and CV check](https://brunop5.github.io/lanternfold/). They upload nothing.
+
+## Planner maker, family tree, bank statement converter
+
+Unpack the zip and open `index.html` (planner: `planner-maker.html`) in your browser. They work without internet, and your files stay on your computer. These are the free versions; each says what the full one adds.
 
 ## Continued R
 

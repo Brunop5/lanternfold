@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Bingo card maker: unique printable cards from your own words</title><link rel="canonical" href="https://brunop5.github.io/lanternfold/seating-plan/bingo.html">
+<meta name="description" content="Make unique bingo cards from your own words or the numbers 1 to 75, print them, and see how long a game will last before you play. Includes a caller and a winner check.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bingo">
+<header>
+  <nav aria-label="Tools"><a href="index.html">Seating plan</a><a href="bingo.html" aria-current="page">Bingo cards</a></nav>
+  <p>Your words stay on this device.</p>
+</header>
+<main>
+  <form class="side" id="form" autocomplete="off">
+    <h1>Bingo cards</h1>
+    <section>
+      <label>Title<input id="title" maxlength="40" value="Wedding bingo"></label>
+      <div class="add">
+        <label>Cards use<select id="mode"><option value="words">my words</option><option value="75">numbers 1 to 75</option></select></label>
+        <label id="szl">Size<select id="size"><option value="3">3 × 3</option><option value="4" selected>4 × 4</option><option value="5">5 × 5</option></select></label>
+        <label>Cards<input type="number" id="count" min="1" max="1000" value="20" required></label>
+      </div>
+      <label class="check" id="frl"><input type="checkbox" id="free" checked> Free square in the middle</label>
+    </section>
+    <section id="wbox">
+      <label for="words"><b>Words</b></label><p class="hint">One entry per line. About twice as many as squares on a card works well.</p>
+      <textarea id="words" rows="13">First kiss
+Someone cries
+Speech with a joke
+Children on the dance floor
+Glass breaks
+Cake is cut
+Bouquet is thrown
+Song from the 80s
+Phone rings
+Group photo
+Shoes come off
+Toast to the parents
+Tie comes off
+Second dessert
+Best man is nervous
+Confetti
+Long hug
+Slow dance
+Sparklers
+Someone sings along
+Baby laughs
+High five
+Spilled drink
+Selfie with the couple
+Late guest
+Grandparent dances
+Loud whistle
+Surprise</textarea>
+      <p class="hint" id="wcount" role="status"></p>
+    </section>
+    <section>
+      <div class="add"><label>To win<select id="rule"><option value="line">one full line</option><option value="full">the whole card</option></select></label>
+      <label>Per page<select id="per"><option>1</option><option selected>2</option><option>4</option></select></label></div>
+      <p class="hint" id="limit"></p>
+      <p id="err" class="bad" role="alert" hidden></p>
+      <button class="main" type="submit">Make cards</button>
+    </section>
+  </form>
+  <div class="stage">
+    <div id="out" hidden>
+      <div class="bar"><button type="button" id="printCards">Print cards</button><button type="button" id="printCall">Print caller's list</button><button type="button" id="shuffle">New cards</button></div>
+      <p id="stats" class="stats"></p>
+      <div id="preview"></div>
+      <section class="caller">
+        <h2>Play</h2>
+        <p id="now" role="status">Nothing called yet</p>
+        <div class="bar"><button type="button" class="main" id="next">Call next</button><button type="button" id="reset">New game</button></div>
+        <form class="add" id="checkForm" autocomplete="off"><label>Card number<input type="number" id="cardNo" min="1" required></label><button type="submit">Check card</button></form>
+        <p id="verdict" role="status"></p>
+        <p class="hint" id="called"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><p>Made with AI (Claude). For parties and classrooms, not for games with stakes.</p></footer>
+<div id="print" aria-hidden="true"></div>
+<script src="bingo.js"></script>
+<script src="pro.js"></script>
+<script src="bingo-app.js"></script>
+<p class="small"><a href="../">More free tools</a> · <a href="https://github.com/Brunop5/lanternfold/issues">Report a problem</a> · Free test version, made with AI (Claude)</p>
+</body>
+</html>
