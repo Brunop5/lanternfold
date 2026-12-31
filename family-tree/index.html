@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Printable family tree from a GEDCOM file</title><link rel="canonical" href="https://brunop5.github.io/lanternfold/family-tree/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src https://lanternfold.goatcounter.com/count 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Printable family tree from a GEDCOM file</title><script src="count.js"></script><link rel="canonical" href="https://brunop5.github.io/lanternfold/family-tree/">
 <meta name="description" content="Turns a GEDCOM file into a printable ancestor chart, descendant chart or fan chart as PDF, inside your browser.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>Printable family tree</h1><p>Open the GEDCOM file (.ged) from your genealogy program and print an ancestor, descendant or fan chart.</p><p class="private">Your family data stays on this computer. This page is technically blocked from sending anything.</p></header>
+<header><h1>Printable family tree</h1><p>Open the GEDCOM file (.ged) from your genealogy program and print an ancestor, descendant or fan chart.</p><p class="private">Your family data stays on this computer. The page can reach only an anonymous visit counter, which never gets anything from your file.</p></header>
 <main>
   <section id="drop" class="drop"><label class="btn main" for="file">Choose a GEDCOM file</label><input id="file" type="file" accept=".ged,.gedcom,text/plain"><span class="hint">or drop it here</span><p class="demo">Just looking? <button type="button" id="demo">Try an invented family</button></p></section>
   <div id="error" class="msg bad" role="alert" hidden></div>
