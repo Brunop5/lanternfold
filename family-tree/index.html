@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Printable family tree from a GEDCOM file</title><link rel="canonical" href="https://brunop5.github.io/lanternfold/family-tree/">
+<meta name="description" content="Turns a GEDCOM file into a printable ancestor chart, descendant chart or fan chart as PDF, inside your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Printable family tree</h1><p>Open the GEDCOM file (.ged) from your genealogy program and print an ancestor, descendant or fan chart.</p><p class="private">Your family data stays on this computer. This page is technically blocked from sending anything.</p></header>
+<main>
+  <section id="drop" class="drop"><label class="btn main" for="file">Choose a GEDCOM file</label><input id="file" type="file" accept=".ged,.gedcom,text/plain"><span class="hint">or drop it here</span><p class="demo">Just looking? <button type="button" id="demo">Try an invented family</button></p></section>
+  <div id="error" class="msg bad" role="alert" hidden></div>
+  <section id="work" hidden>
+    <div id="about" class="soft"></div>
+    <div class="cols">
+      <form id="form">
+        <fieldset><legend>Person</legend>
+          <label>Search by name<input id="search" type="search" autocomplete="off"></label><select id="people" size="6" aria-label="Person in the centre of the chart"></select>
+          <div class="row wrap"><button type="button" id="most">Suggest a person</button></div></fieldset>
+        <fieldset><legend>Chart</legend>
+          <label>Type<select id="type"><option value="ancestors">Ancestors</option><option value="fan">Ancestors as a fan</option><option value="descendants">Descendants</option></select></label>
+          <label>Generations<select id="generations"></select></label>
+          <label data-for="ancestors descendants">Direction<select id="direction"><option value="right">Left to right</option><option value="left">Right to left</option><option value="down">Top to bottom</option><option value="up">Bottom to top</option></select></label>
+          <label data-for="fan">Shape<select id="angle"><option value="180">Half circle</option><option value="270" selected>Three quarters</option><option value="360">Full circle</option></select></label>
+          <label>Title<input id="title" maxlength="120"></label></fieldset>
+        <fieldset><legend>Details</legend>
+          <label>Dates<select id="dates"><option value="full">Full dates</option><option value="year">Years only</option><option value="none">None</option></select></label>
+          <label class="check"><input type="checkbox" id="places" checked> Places (town only)</label>
+          <label class="check"><input type="checkbox" id="colors" checked> Colours for family branches</label>
+          <label class="check"><input type="checkbox" id="living"> Hide living people</label>
+          <p class="soft small">Shows "Living" instead of the name for everyone who has no recorded death and could have been born within the last 110 years.</p></fieldset>
+        <fieldset><legend>Text encoding</legend><select id="encoding" aria-label="Text encoding"><option value="auto">Detect</option><option value="utf-8">UTF-8</option><option value="ansel">ANSEL</option><option value="windows-1252">Windows-1252 (western)</option><option value="windows-1250">Windows-1250 (central European)</option><option value="windows-1251">Windows-1251 (Cyrillic)</option><option value="cp850">DOS (CP850)</option><option value="macintosh">Macintosh</option></select></fieldset>
+      </form>
+      <div class="view">
+        <div class="row wrap"><button type="button" id="fit">Fit</button><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="outz" aria-label="Zoom out">−</button><span id="info" class="soft"></span></div>
+        <div id="stage" tabindex="0" aria-label="Preview"></div>
+        <div id="print"><h2>Save for printing</h2><div class="row wrap">
+          <label>Paper<select id="paper"><option>A4</option><option>A3</option><option>Letter</option><option>Tabloid</option></select></label>
+          <select id="tiles" hidden><option value="">One page</option></select>
+          <button type="button" class="main" id="pdf">Save PDF</button><button type="button" id="svg" hidden>SVG</button></div>
+          <p id="estimate" class="soft"></p><div id="notes"></div></div>
+      </div>
+    </div>
+    <details id="warnBox" hidden><summary>Notes about the file</summary><ul id="warnings"></ul></details>
+  </section>
+  <section class="about"><p>Made with AI (Claude). Reads GEDCOM 5.5, 5.5.1 and 7.0. Please check names and dates before printing a large poster. Font: Liberation Sans, SIL Open Font License.</p></section>
+</main>
+<script src="vendor/liberation-sans-regular.js"></script><script src="vendor/liberation-sans-bold.js"></script><script src="lib/gedcom.js"></script><script src="lib/font.js"></script><script src="lib/charts.js"></script><script src="lib/output.js"></script><script src="pro.js"></script><script src="demo.js"></script><script src="app.js"></script>
+<p class="small"><a href="../">More free tools</a> · <a href="https://github.com/Brunop5/lanternfold/issues">Report a problem</a> · Free test version, made with AI (Claude)</p>
+</body>
+</html>

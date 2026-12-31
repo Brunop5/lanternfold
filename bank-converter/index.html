@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Bank Statement Converter: camt.053, MT940, GPC to CSV, Excel and each other</title><link rel="canonical" href="https://brunop5.github.io/lanternfold/bank-converter/">
+<meta name="description" content="Converts camt.053, MT940 and Czech/Slovak ABO/GPC bank statements into CSV, Excel and each other, inside your browser. Checks that the balances add up.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Bank statement converter</h1>
+  <p>Reads <b>camt.053</b>, <b>MT940</b> and <b>ABO/GPC</b>. Writes CSV, Excel, MT940, camt.053, GPC, QuickBooks CSV and Pohoda XML.</p>
+  <p class="private">Your file stays on this computer. This page is technically blocked from sending anything.</p>
+</header>
+<main>
+  <section id="drop" class="drop">
+    <label class="btn main" for="file">Choose a statement file</label>
+    <input id="file" type="file" multiple>
+    <span class="hint">or drop it here</span>
+    <p class="demo">No file at hand? Try an invented one: <button type="button" data-demo="demo-camt053-v08">camt.053</button> <button type="button" data-demo="demo-mt940">MT940</button> <button type="button" data-demo="demo-czech">Czech GPC</button></p>
+  </section>
+  <div id="error" class="msg bad" role="alert" hidden></div>
+  <section id="result" hidden>
+    <div id="summary"></div>
+    <details id="options">
+      <summary>Reading options</summary>
+      <div class="grid">
+        <label>Text encoding (MT940, GPC)<select id="encoding"><option value="auto">Detect</option><option value="utf-8">UTF-8</option><option value="cp1250">Windows-1250 (Czech, Slovak)</option><option value="cp852">CP852 (older Czech files)</option><option value="cp1252">Windows-1252 (German)</option></select></label>
+        <label>Currency (GPC only)<select id="currency"><option value="">From the file</option><option>CZK</option><option>EUR</option><option>USD</option><option>GBP</option></select></label>
+        <label>Your bank code (GPC only)<input id="bankCode" inputmode="numeric" maxlength="4" placeholder="e.g. 2010"></label>
+        <label>Country (GPC only)<select id="country"><option value="CZ">Czechia</option><option value="SK">Slovakia</option></select></label>
+      </div>
+    </details>
+    <h2>Save as</h2>
+    <label class="check"><input id="split" type="checkbox"> Split batch bookings into single payments where the amounts add up</label>
+    <label id="confirmBox" class="check warn" hidden><input id="confirm" type="checkbox"> I know that the balance check did not pass and still want the file (its name will begin with UNCHECKED)</label>
+    <div class="formats" id="formats"></div>
+    <div id="notes"></div>
+    <h2>Entries <span id="count"></span></h2>
+    <div class="table"><table id="entries"></table></div>
+  </section>
+  <section class="about">
+    <h2>What the balance check means</h2>
+    <p>The opening balance plus all booked entries must equal the closing balance, to the cent. If one entry is missing or has the wrong sign, the check fails. It cannot notice two errors that cancel each other out, or a wrong date or text.</p>
+    <p>Made with AI (Claude). Not affiliated with any bank, SWIFT, ISO, Intuit or Stormware. No accounting or tax advice. Please compare the first file you convert with your bank's figures.</p>
+  </section>
+</main>
+<script src="lib/money.js"></script><script src="lib/encoding.js"></script><script src="lib/xml.js"></script><script src="lib/codes.js"></script><script src="lib/model.js"></script><script src="lib/camt.js"></script><script src="lib/mt940.js"></script><script src="lib/gpc.js"></script><script src="lib/zip-xlsx.js"></script><script src="lib/export.js"></script><script src="demo.js"></script><script src="pro.js"></script><script src="app.js"></script>
+<p class="small"><a href="../">More free tools</a> · <a href="https://github.com/Brunop5/lanternfold/issues">Report a problem</a> · Free test version, made with AI (Claude)</p>
+</body>
+</html>

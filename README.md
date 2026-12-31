@@ -13,7 +13,7 @@ Downloads are in the folder [downloads](downloads). Open a file there and choose
 | [`printable-family-tree-free-1.0.zip`](downloads/printable-family-tree-free-1.0.zip) | Turns a GEDCOM file into a chart you can print |
 | [`bank-statement-converter-free-1.0.zip`](downloads/bank-statement-converter-free-1.0.zip) | camt.053, MT940 and GPC to CSV and Excel |
 
-**Tools in the browser:** [chat export to PDF, seating plan, bingo cards, meal planner and CV check](https://brunop5.github.io/lanternfold/). They upload nothing.
+**Tools in the browser:** [2027 planner for e-ink tablets](https://brunop5.github.io/lanternfold/eink-planner/), [family tree from GEDCOM](https://brunop5.github.io/lanternfold/family-tree/), [bank statement converter](https://brunop5.github.io/lanternfold/bank-converter/), and [chat export to PDF, seating plan, bingo cards, meal planner and CV check](https://brunop5.github.io/lanternfold/). They upload nothing.
 
 ## Planner maker, family tree, bank statement converter
 
