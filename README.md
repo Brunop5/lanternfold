@@ -57,6 +57,18 @@ All made with AI (Claude), tested automatically, not yet used by other people.
 | [Duebook](duebook/), self-hosted web app: the last day to cancel a contract, warranties, inspections, expiring documents | Source with Dockerfile. No outside security review. AGPL-3.0 |
 | [en16931-ubl](en16931-ubl/), TypeScript library: create, read and check EN 16931 e-invoices (UBL) | Source, not on npm. No Factur-X or XRechnung rules. No tax advice. AGPL-3.0 |
 
+## Paid versions
+
+Sold on Gumroad. Please try the free version first; there is none for Patch Render.
+
+| What | Adds | Price |
+|---|---|---|
+| [2027 daily planner and planner maker](https://brunoplatek.gumroad.com/l/eink-planner) | A page for every day, your own dates, 40 ready-made 2027 planners | 9 EUR |
+| [Printable Family Tree](https://brunoplatek.gumroad.com/l/family-tree) | Posters up to A0, posters cut into sheets, SVG, no credit line | 12 EUR |
+| [Patch Render for Blender](https://brunoplatek.gumroad.com/l/patch-render) | Renders one region again and merges it into finished frames | 15 EUR |
+| [Bank Statement Converter](https://brunoplatek.gumroad.com/l/bank-converter) | No limit on entries, several files at once | 29 EUR |
+| [Handover Docs Pro](https://brunoplatek.gumroad.com/l/handover-docs) | Sync between sites, read receipts, your brand | 39 EUR |
+
 ## Problems
 
 Open an issue. Please don't post private files or customer data.
